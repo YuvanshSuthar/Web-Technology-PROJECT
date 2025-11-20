@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub Pro | Course Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #2D5BFF;
+            --primary-dark: #1A49E0;
+            --secondary: #6C63FF;
+            --accent: #00D4FF;
+            --light: #F8FAFF;
+            --dark: #1E2A3A;
+            --gray: #64748B;
+            --light-gray: #E2E8F0;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #F8FAFF 0%, #EDF2FF 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 15px;
+            right: 15px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(45, 91, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(45, 91, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(45, 91, 255, 0.05);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0DA271;
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark);
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(45, 91, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 12px;
+            border: 2px solid var(--light-gray);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.1);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .search-box button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .welcome-text {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .enrolled-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .enrolled-course-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .enrolled-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .enrolled-course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .enrolled-course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .enrolled-course-category {
+            display: inline-block;
+            background: rgba(45, 91, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .enrolled-course-instructor {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .progress-percent {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .enrolled-course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .enrolled-date {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeIn 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card:nth-child(1) { animation-delay: 0.1s; }
+        .course-card:nth-child(2) { animation-delay: 0.2s; }
+        .course-card:nth-child(3) { animation-delay: 0.3s; }
+        .course-card:nth-child(4) { animation-delay: 0.4s; }
+        .course-card:nth-child(5) { animation-delay: 0.5s; }
+        .course-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .course-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .instructor-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 10px 18px;
+            font-size: 0.9rem;
+        }
+
+        .btn-full {
+            flex: 1;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.5s ease;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.1);
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .form-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            color: var(--gray);
+        }
+
+        .form-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .form-tab-content {
+            display: none;
+        }
+
+        .form-tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .courses-grid, .enrolled-courses {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 0;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .dashboard {
+                padding: 30px 20px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .courses-section {
+                padding: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .courses-grid, .enrolled-courses {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>LearnHub Pro</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Instructors</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions" id="userActions">
+                    <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <button class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-email" id="userEmail">user@example.com</div>
+                    </div>
+                    <button class="btn btn-outline btn-small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Advance Your Career with Expert-Led Courses</h1>
+            <p>Join thousands of learners developing in-demand skills with our comprehensive course catalog. Learn at your own pace with guidance from industry professionals.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for courses, skills, or instructors...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">My Learning Dashboard</h2>
+                <p class="welcome-text">Welcome back, <span id="dashboardUserName">User</span>! Continue your learning journey.</p>
+            </div>
+            <h3 style="margin-bottom: 25px; color: var(--dark);">My Enrolled Courses</h3>
+            <div class="enrolled-courses" id="enrolledCourses">
+                <!-- Enrolled courses will be displayed here -->
+            </div>
+        </div>
+
+        <section class="courses-section">
+            <h2 class="section-title">Featured Courses</h2>
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span class="course-category">Web Development</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Advanced JavaScript & Modern Frameworks</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">JS</div>
+                            <span>John Smith</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 42 hours</span>
+                            <span><i class="far fa-user"></i> 1,234 students</span>
+                        </div>
+                        <div class="course-price">$89.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="Advanced JavaScript & Modern Frameworks">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="course-category">Data Science</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Python for Data Analysis & Visualization</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">SD</div>
+                            <span>Sarah Davis</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 36 hours</span>
+                            <span><i class="far fa-user"></i> 987 students</span>
+                        </div>
+                        <div class="course-price">$94.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="Python for Data Analysis & Visualization">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <span class="course-category">Design</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">UI/UX Design Principles & Prototyping</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">MJ</div>
+                            <span>Michael Johnson</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 28 hours</span>
+                            <span><i class="far fa-user"></i> 1,542 students</span>
+                        </div>
+                        <div class="course-price">$79.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="UI/UX Design Principles & Prototyping">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <span class="course-category">Marketing</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Digital Marketing Strategy & Analytics</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">EW</div>
+                            <span>Emma Wilson</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 32 hours</span>
+                            <span><i class="far fa-user"></i> 876 students</span>
+                        </div>
+                        <div class="course-price">$74.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="Digital Marketing Strategy & Analytics">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <span class="course-category">Business</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Entrepreneurship & Business Development</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">RB</div>
+                            <span>Robert Brown</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 40 hours</span>
+                            <span><i class="far fa-user"></i> 1,109 students</span>
+                        </div>
+                        <div class="course-price">$99.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="Entrepreneurship & Business Development">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <span class="course-category">Photography</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Advanced Photography & Editing Techniques</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">LT</div>
+                            <span>Lisa Taylor</span>
+                        </div>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 24 hours</span>
+                            <span><i class="far fa-user"></i> 654 students</span>
+                        </div>
+                        <div class="course-price">$69.99</div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary btn-small btn-full enroll-btn" data-course="Advanced Photography & Editing Techniques">Enroll Now</button>
+                            <button class="btn btn-outline btn-small"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LearnHub Pro</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Business</a></li>
+                        <li><a href="#">Government</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">System Status</a></li>
+                        <li><a href="#">Report Abuse</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 LearnHub Pro. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="authModalTitle">Welcome to LearnHub Pro</h2>
+                <button class="close-modal" id="closeAuthModal">&times;</button>
+            </div>
+            <div class="form-tabs">
+                <div class="form-tab active" id="loginTab">Login</div>
+                <div class="form-tab" id="registerTab">Register</div>
+            </div>
+            
+            <form id="loginForm" class="form-tab-content active">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login to Your Account</button>
+            </form>
+            
+            <form id="registerForm" class="form-tab-content">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Your Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // User data storage
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let enrolledCourses = JSON.parse(localStorage.getItem('enrolledCourses')) || {};
+
+        // DOM Elements
+        const authModal = document.getElementById('authModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const userActions = document.getElementById('userActions');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userEmail = document.getElementById('userEmail');
+        const userAvatar = document.getElementById('userAvatar');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const dashboard = document.getElementById('dashboard');
+        const dashboardUserName = document.getElementById('dashboardUserName');
+        const enrolledCoursesContainer = document.getElementById('enrolledCourses');
+        const enrollButtons = document.querySelectorAll('.enroll-btn');
+
+        // Initialize the UI based on login status
+        function initUI() {
+            if (currentUser) {
+                // User is logged in
+                userActions.style.display = 'none';
+                userInfo.style.display = 'flex';
+                dashboard.style.display = 'block';
+                userName.textContent = currentUser.name;
+                userEmail.textContent = currentUser.email;
+                dashboardUserName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                updateEnrolledCourses();
+            } else {
+                // User is not logged in
+                userActions.style.display = 'flex';
+                userInfo.style.display = 'none';
+                dashboard.style.display = 'none';
+            }
+        }
+
+        // Update enrolled courses display
+        function updateEnrolledCourses() {
+            if (!currentUser) return;
+            
+            const userCourses = enrolledCourses[currentUser.email] || [];
+            enrolledCoursesContainer.innerHTML = '';
+            
+            if (userCourses.length === 0) {
+                enrolledCoursesContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3 style="margin-bottom: 10px;">No courses enrolled yet</h3>
+                        <p>Browse our course catalog and start learning today!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            userCourses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'enrolled-course-card';
+                courseCard.innerHTML = `
+                    <div class="enrolled-course-header">
+                        <div>
+                            <h4 class="enrolled-course-title">${course.name}</h4>
+                            <span class="enrolled-course-category">${course.category}</span>
+                        </div>
+                        <i class="fas fa-ellipsis-v" style="color: var(--gray); cursor: pointer;"></i>
+                    </div>
+                    <p class="enrolled-course-instructor">Instructor: ${course.instructor}</p>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span class="progress-label">Course Progress</span>
+                            <span class="progress-percent">${course.progress || 0}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: ${course.progress || 0}%"></div>
+                        </div>
+                    </div>
+                    <div class="enrolled-course-footer">
+                        <span class="enrolled-date">Enrolled: ${course.enrolledDate}</span>
+                        <button class="btn btn-primary btn-small continue-btn" data-course="${course.name}">
+                            <i class="fas fa-play-circle"></i> Continue
+                        </button>
+                    </div>
+                `;
+                enrolledCoursesContainer.appendChild(courseCard);
+            });
+            
+            // Add event listeners to continue buttons
+            document.querySelectorAll('.continue-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert(`Continuing with "${this.getAttribute('data-course')}"`);
+                });
+            });
+        }
+
+        // Open authentication modal
+        function openAuthModal() {
+            authModal.style.display = 'flex';
+        }
+
+        // Close authentication modal
+        function closeAuthModalFunc() {
+            authModal.style.display = 'none';
+            // Reset forms
+            loginForm.reset();
+            registerForm.reset();
+        }
+
+        // Switch between login and register tabs
+        function switchTab(tab) {
+            // Update tabs
+            loginTab.classList.remove('active');
+            registerTab.classList.remove('active');
+            tab.classList.add('active');
+            
+            // Update forms
+            loginForm.classList.remove('active');
+            registerForm.classList.remove('active');
+            
+            if (tab === loginTab) {
+                loginForm.classList.add('active');
+            } else {
+                registerForm.classList.add('active');
+            }
+        }
+
+        // Handle user registration
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.find(user => user.email === email)) {
+                alert('User with this email already exists!');
+                return;
+            }
+            
+            // Create new user
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Auto login after registration
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            alert('Registration successful! Welcome to LearnHub Pro.');
+            closeAuthModalFunc();
+            initUI();
+        }
+
+        // Handle user login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                alert('Login successful! Welcome back.');
+                closeAuthModalFunc();
+                initUI();
+            } else {
+                alert('Invalid email or password!');
+            }
+        }
+
+        // Handle user logout
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            initUI();
+            alert('You have been logged out.');
+        }
+
+        // Handle course enrollment
+        function handleEnrollment(courseName) {
+            if (!currentUser) {
+                alert('Please login to enroll in courses!');
+                openAuthModal();
+                return;
+            }
+            
+            // Initialize user's enrolled courses if not exists
+            if (!enrolledCourses[currentUser.email]) {
+                enrolledCourses[currentUser.email] = [];
+            }
+            
+            // Check if already enrolled
+            if (enrolledCourses[currentUser.email].find(c => c.name === courseName)) {
+                alert(`You are already enrolled in "${courseName}"`);
+                return;
+            }
+            
+            // Get course details
+            const courseDetails = {
+                name: courseName,
+                category: getCourseCategory(courseName),
+                instructor: getCourseInstructor(courseName),
+                enrolledDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                progress: 0
+            };
+            
+            // Add course to enrolled courses
+            enrolledCourses[currentUser.email].push(courseDetails);
+            localStorage.setItem('enrolledCourses', JSON.stringify(enrolledCourses));
+            
+            alert(`Successfully enrolled in "${courseName}"!`);
+            updateEnrolledCourses();
+        }
+
+        // Helper function to get course category
+        function getCourseCategory(courseName) {
+            const categories = {
+                "Advanced JavaScript & Modern Frameworks": "Web Development",
+                "Python for Data Analysis & Visualization": "Data Science",
+                "UI/UX Design Principles & Prototyping": "Design",
+                "Digital Marketing Strategy & Analytics": "Marketing",
+                "Entrepreneurship & Business Development": "Business",
+                "Advanced Photography & Editing Techniques": "Photography"
+            };
+            return categories[courseName] || "General";
+        }
+
+        // Helper function to get course instructor
+        function getCourseInstructor(courseName) {
+            const instructors = {
+                "Advanced JavaScript & Modern Frameworks": "John Smith",
+                "Python for Data Analysis & Visualization": "Sarah Davis",
+                "UI/UX Design Principles & Prototyping": "Michael Johnson",
+                "Digital Marketing Strategy & Analytics": "Emma Wilson",
+                "Entrepreneurship & Business Development": "Robert Brown",
+                "Advanced Photography & Editing Techniques": "Lisa Taylor"
+            };
+            return instructors[courseName] || "Expert Instructor";
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', openAuthModal);
+        registerBtn.addEventListener('click', openAuthModal);
+        closeAuthModal.addEventListener('click', closeAuthModalFunc);
+        
+        loginTab.addEventListener('click', () => switchTab(loginTab));
+        registerTab.addEventListener('click', () => switchTab(registerTab));
+        
+        loginForm.addEventListener('submit', handleLogin);
+        registerForm.addEventListener('submit', handleRegister);
+        
+        logoutBtn.addEventListener('click', handleLogout);
+        
+        enrollButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                handleEnrollment(this.getAttribute('data-course'));
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                closeAuthModalFunc();
+            }
+        });
+
+        // Initialize the UI
+        initUI();
+
+        // Add animation to course cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all course cards
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
